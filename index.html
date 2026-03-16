@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>穿深计算</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="container">
+            <h1>穿深计算(德马尔公式)</h1>
+            <p>针对均质钢装甲</p>
+
+            <form id="calcForm">
+                <div class="form-group">
+                    <label for="shellType">炮弹种类: </label>
+                    <select id="shellType" name="shellType">
+                        <option value="2200">普通穿甲弹(K≈2200)</option>
+                        <option value="1800">被帽穿甲弹(K≈1800)</option>
+                        <option value="1400">次口径穿甲弹(K≈1400)</option>
+                        <option value="custom">自定义K</option>
+                    </select>
+                </div>
+                <div class="form-group" id="customKGroup" style="display: none;">
+                    <label for="KFactor">自定义K值(通常1400-2400): </label>
+                    <input type="number" id="KFactor" step="10" value="2000">
+                </div>
+                <div class="form-group>
+                    <label for="caliber">口径(mm): </label>
+                    <input type="number" id="caliber" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="velocity">初速(m/s): </label>
+                    <input type="number" id="velocity" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="mass">弹重(kg): </label>
+                    <input type="number" id="mass" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="angle">入射角(°, 0为垂直): </label>
+                    <input type="number" id="angle" step="0.1" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="tnt">TNT当量(kg): </label>
+                    <input type="number" id="tnt" step="1" placeholder="暂不参与计算">
+                </div>
+                <button type="button" onclick="calculate()">计算穿深</button>
+            </form>
+        </div>
+    </body>
+</html>
